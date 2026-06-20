@@ -1526,15 +1526,10 @@ def _get_user_from_request():
 # ── Routes ────────────────────────────────────────────────────────────────────
 @app.route("/")
 def index():
-    """Landing page."""
-    import os
-    landing_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "landing.html")
-    try:
-        with open(landing_path, encoding="utf-8") as f:
-            return f.read()
-    except FileNotFoundError:
-        # Fallback to app if landing not found
-        return HTML
+    from flask import make_response
+    resp = make_response(HTML)
+    resp.headers["Cache-Control"] = "no-store, no-cache, must-revalidate"
+    return resp
 
 @app.route("/app")
 def app_page():
